@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>蓄積型 XSS 脆弱版</title>
+    <style>
+      body { font-family: sans-serif; margin: 2rem; line-height: 1.6; }
+      .grid { display: grid; gap: 1rem; max-width: 960px; }
+      .card { padding: 1.25rem; border: 1px solid #ccc; border-radius: 12px; }
+      input, textarea { width: 100%; padding: 0.7rem; margin-top: 0.4rem; }
+      textarea { min-height: 100px; }
+      button { margin-top: 1rem; padding: 0.7rem 1rem; }
+      .post { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 1rem; }
+      code { background: #f4f4f4; padding: 0.2rem 0.4rem; }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <section class="card">
+        <h1>蓄積型 XSS 脆弱版</h1>
+        <p>投稿内容は保存され、あとで別の閲覧者が見ても同じ内容が表示されます。</p>
+        <p>危険な例: <code>&lt;img src=x onerror=alert('stored')&gt;</code></p>
+        <form action="/posts" method="post">
+          <label>投稿者名</label>
+          <input name="author" value="受講者A" />
+          <label>本文</label>
+          <textarea name="message">こんにちは</textarea>
+          <button type="submit">投稿する</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>投稿一覧</h2>
+        <% posts.forEach((post) => { %>
+          <article class="post">
+            <strong><%= post.author %></strong>
+            <% /* 危険: 保存済みデータを HTML としてそのまま再表示している。 */ %>
+            <% /* なぜ危険か: 別ユーザや管理者がこの画面を開いた時にもスクリプトが実行され、被害が広がる。 */ %>
+            <% /* 本来どうすべきか: 保存時の見た目ではなく、表示時に HTML エスケープして出力する。 */ %>
+            <div style="margin-top: 0.5rem; background: #fff8e1; padding: 0.75rem;">
+              <%- post.message %>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+
+      <section class="card">
+        <h2>管理者確認欄</h2>
+        <p>管理者が問い合わせ内容を確認する想定です。ここで発火すると被害が大きくなりやすいことを説明してください。</p>
+        <% posts.forEach((post) => { %>
+          <div class="post">
+            <strong>確認中: <%= post.author %></strong>
+            <div><%- post.message %></div>
+          </div>
+        <% }) %>
+      </section>
+    </div>
+  </body>
+</html>

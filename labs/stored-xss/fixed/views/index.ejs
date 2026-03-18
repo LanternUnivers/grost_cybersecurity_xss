@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>蓄積型 XSS 修正版</title>
+    <style>
+      body { font-family: sans-serif; margin: 2rem; line-height: 1.6; }
+      .grid { display: grid; gap: 1rem; max-width: 960px; }
+      .card { padding: 1.25rem; border: 1px solid #ccc; border-radius: 12px; }
+      input, textarea { width: 100%; padding: 0.7rem; margin-top: 0.4rem; }
+      textarea { min-height: 100px; }
+      button { margin-top: 1rem; padding: 0.7rem 1rem; }
+      .post { border-top: 1px solid #ddd; padding-top: 1rem; margin-top: 1rem; }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <section class="card">
+        <h1>蓄積型 XSS 修正版</h1>
+        <p>脆弱版と同じ入力を投稿し、文字列として表示されることを確認してください。</p>
+        <form action="/posts" method="post">
+          <label>投稿者名</label>
+          <input name="author" value="受講者A" />
+          <label>本文</label>
+          <textarea name="message">こんにちは</textarea>
+          <button type="submit">投稿する</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>投稿一覧</h2>
+        <% posts.forEach((post) => { %>
+          <article class="post">
+            <strong><%= post.author %></strong>
+            <% /* 安全: 保存データでも、表示時に HTML エスケープ付きの通常出力を使えば HTML として解釈されにくい。 */ %>
+            <% /* なぜ安全か: 出力時にエスケープされるため、他ユーザや管理者が見ても文字列表示になる。 */ %>
+            <% /* ポイント: 保存時に消すより、出力時対策を基本にすると別画面でも再利用しやすい。 */ %>
+            <div style="margin-top: 0.5rem; background: #eef8ee; padding: 0.75rem;">
+              <%= post.message %>
+            </div>
+          </article>
+        <% }) %>
+      </section>
+
+      <section class="card">
+        <h2>管理者確認欄</h2>
+        <% posts.forEach((post) => { %>
+          <div class="post">
+            <strong>確認中: <%= post.author %></strong>
+            <div><%= post.message %></div>
+          </div>
+        <% }) %>
+      </section>
+    </div>
+  </body>
+</html>

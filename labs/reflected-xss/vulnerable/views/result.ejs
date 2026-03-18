@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>検索結果</title>
+    <style>
+      body { font-family: sans-serif; margin: 2rem; line-height: 1.6; }
+      .card { max-width: 800px; padding: 1.5rem; border: 1px solid #ccc; border-radius: 12px; }
+      code { background: #f4f4f4; padding: 0.2rem 0.4rem; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>検索結果</h1>
+      <p>検索キーワード:</p>
+      <% /* 危険: ユーザ入力をそのまま HTML として埋め込んでいる。 */ %>
+      <% /* なぜ危険か: script タグや onerror などがブラウザで解釈され、反射型 XSS が成立する。 */ %>
+      <% /* 本来どうすべきか: 生 HTML 出力ではなく、HTML エスケープ付きの通常出力を使う。 */ %>
+      <div style="padding: 0.75rem; background: #fff8e1; border: 1px solid #e0c56e;">
+        <%- keyword %>
+      </div>
+      <h2>検索候補</h2>
+      <ul>
+        <% products.forEach((product) => { %>
+          <li><%= product %></li>
+        <% }) %>
+      </ul>
+      <p><a href="/">戻る</a></p>
+      <p><code>/search?keyword=&lt;img src=x onerror=alert('reflected')&gt;</code> を試してください。</p>
+    </div>
+  </body>
+</html>

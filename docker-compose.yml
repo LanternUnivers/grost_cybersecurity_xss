@@ -1,0 +1,34 @@
+services:
+  reflected-vulnerable:
+    build: ./labs/reflected-xss/vulnerable
+    ports:
+      - "3001:3000"
+
+  reflected-fixed:
+    build: ./labs/reflected-xss/fixed
+    ports:
+      - "3004:3000"
+
+  stored-vulnerable:
+    build: ./labs/stored-xss/vulnerable
+    ports:
+      - "3002:3000"
+    volumes:
+      - ./labs/stored-xss/vulnerable/data:/app/data
+
+  stored-fixed:
+    build: ./labs/stored-xss/fixed
+    ports:
+      - "3005:3000"
+    volumes:
+      - ./labs/stored-xss/fixed/data:/app/data
+
+  dom-vulnerable:
+    build: ./labs/dom-xss/vulnerable
+    ports:
+      - "3003:3000"
+
+  dom-fixed:
+    build: ./labs/dom-xss/fixed
+    ports:
+      - "3006:3000"

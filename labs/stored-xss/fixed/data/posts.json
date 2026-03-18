@@ -1,0 +1,26 @@
+[
+  {
+    "author": "受講者A",
+    "message": "こんにちは"
+  },
+  {
+    "author": "受講者A",
+    "message": "こんにちは"
+  },
+  {
+    "author": "受講者A",
+    "message": "こんにちは"
+  },
+  {
+    "author": "受講者A",
+    "message": "こんにちは"
+  },
+  {
+    "author": "受講者A",
+    "message": "<img src=x onerror=alert('stored')>"
+  },
+  {
+    "author": "運営",
+    "message": "通常投稿の例です。表示時にエスケープされるので安全です。"
+  }
+]

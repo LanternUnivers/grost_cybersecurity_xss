@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>反射型 XSS 脆弱版</title>
+    <style>
+      body { font-family: sans-serif; margin: 2rem; line-height: 1.6; }
+      .card { max-width: 800px; padding: 1.5rem; border: 1px solid #ccc; border-radius: 12px; }
+      input { width: 100%; padding: 0.7rem; margin: 0.5rem 0 1rem; }
+      button { padding: 0.7rem 1rem; }
+      code { background: #f4f4f4; padding: 0.2rem 0.4rem; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>反射型 XSS 脆弱版</h1>
+      <p>まずは普通の検索語を入れ、次に攻撃文字列を試してください。</p>
+      <form action="/search" method="get">
+        <label for="keyword">検索キーワード</label>
+        <input id="keyword" name="keyword" value="ノートPC" />
+        <button type="submit">検索する</button>
+      </form>
+      <p>危険な例: <code>&lt;img src=x onerror=alert('reflected')&gt;</code></p>
+    </div>
+  </body>
+</html>

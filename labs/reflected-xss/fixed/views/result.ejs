@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>検索結果</title>
+    <style>
+      body { font-family: sans-serif; margin: 2rem; line-height: 1.6; }
+      .card { max-width: 800px; padding: 1.5rem; border: 1px solid #ccc; border-radius: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>検索結果</h1>
+      <p>検索キーワード:</p>
+      <% /* 安全: HTML エスケープ付きの通常出力を使うため、タグではなく文字列として表示される。 */ %>
+      <% /* なぜ安全か: ブラウザに渡る時点で < や > が実体参照に変わり、スクリプトとして解釈されにくい。 */ %>
+      <% /* 追加策: CSP を併用し、もし埋め込みが紛れた場合も実行しにくくする。 */ %>
+      <div style="padding: 0.75rem; background: #eef8ee; border: 1px solid #79b879;">
+        <%= keyword %>
+      </div>
+      <ul>
+        <% products.forEach((product) => { %>
+          <li><%= product %></li>
+        <% }) %>
+      </ul>
+      <p><a href="/">戻る</a></p>
+    </div>
+  </body>
+</html>

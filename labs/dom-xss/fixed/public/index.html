@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DOM-Based XSS 修正版</title>
+    <style>
+      body { font-family: sans-serif; margin: 2rem; line-height: 1.6; }
+      .card { max-width: 900px; padding: 1.5rem; border: 1px solid #ccc; border-radius: 12px; }
+      .panel { margin-top: 1rem; padding: 1rem; background: #eef8ee; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>DOM-Based XSS 修正版</h1>
+      <p>脆弱版と同じ URL を開き、タグが文字列のまま見えることを確認してください。</p>
+      <div class="panel">
+        <h2>query の表示結果</h2>
+        <div id="search-output"></div>
+      </div>
+      <div class="panel">
+        <h2>hash の表示結果</h2>
+        <div id="hash-output"></div>
+      </div>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
