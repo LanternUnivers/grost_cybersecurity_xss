@@ -10,8 +10,8 @@
 1. まず `http://localhost:3001/search?keyword=ノートPC` にアクセスする
 2. 次に `http://localhost:3001/search?keyword=<img src=x onerror=alert('reflected')>` を試す
 3. 検索結果の「検索キーワード」に何が表示されるか確認する
-4. [vulnerable/views/result.ejs](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/labs/reflected-xss/vulnerable/views/result.ejs) を読む
-5. [fixed/views/result.ejs](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/labs/reflected-xss/fixed/views/result.ejs) と差分を見る
+4. [vulnerable/views/result.ejs](./vulnerable/views/result.ejs) を読む
+5. [fixed/views/result.ejs](./fixed/views/result.ejs) と差分を見る
 
 ## 発火箇所
 

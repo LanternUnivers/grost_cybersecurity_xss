@@ -140,11 +140,11 @@ bash scripts/reset-stored-data.sh
 ## 原因の見どころ
 
 サーバ側で危険な出力をしている箇所:
-- [result.ejs](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/labs/reflected-xss/vulnerable/views/result.ejs)
-- [index.ejs](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/labs/stored-xss/vulnerable/views/index.ejs)
+- [result.ejs](./labs/reflected-xss/vulnerable/views/result.ejs)
+- [index.ejs](./labs/stored-xss/vulnerable/views/index.ejs)
 
 クライアント側で危険な DOM 操作をしている箇所:
-- [app.js](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/labs/dom-xss/vulnerable/public/app.js)
+- [app.js](./labs/dom-xss/vulnerable/public/app.js)
 
 入力値検証だけでは防げない理由:
 - HTML、属性値、JavaScript、URL で必要な対策が違う
@@ -163,8 +163,7 @@ bash scripts/reset-stored-data.sh
 - フレームワーク依存の安全機構
 
 対策の補助資料:
-- [workshop.md](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/docs/workshop.md)
-- [README.md](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/labs/secure-examples/README.md)
+- [README.md](./labs/secure-examples/README.md)
 
 ## よくあるトラブルと対処法
 
@@ -187,10 +186,9 @@ bash scripts/reset-stored-data.sh
 
 ## 関連ファイル
 
-- [workshop.md](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/docs/workshop.md): 日本語資料
-- [README.md](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/labs/reflected-xss/README.md): 反射型 XSS 演習手順
-- [README.md](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/labs/stored-xss/README.md): 蓄積型 XSS 演習手順
-- [README.md](/mnt/c/Users/naoki/Downloads/grost_cybersecurity_xss/labs/dom-xss/README.md): DOM-Based XSS 演習手順
+- [README.md](./labs/reflected-xss/README.md): 反射型 XSS 演習手順
+- [README.md](./labs/stored-xss/README.md): 蓄積型 XSS 演習手順
+- [README.md](./labs/dom-xss/README.md): DOM-Based XSS 演習手順
 
 ## 完了条件との対応
 
